@@ -1,184 +1,180 @@
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
-
-  &:hover {
-    border-color: var(--accent-border);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
+/* ===== ROOT CONTAINER ===== */
+*{
+    font-family: sans-serif;
+}
+#root {
+  max-width: 1280px;       /* Limits the page width to 1280px so content doesn't stretch too wide on large screens */
+  margin: 0 auto;          /* Centers the container horizontally (0 top/bottom, auto left/right) */
+  padding: 0;              /* Removes all inner spacing */
+  text-align: center;      /* Centers all inline/text content inside */
 }
 
-.hero {
-  position: relative;
-
-  .base,
-  .framework,
-  .vite {
-    inset-inline: 0;
-    margin: 0 auto;
-  }
-
-  .base {
-    width: 170px;
-    position: relative;
-    z-index: 0;
-  }
-
-  .framework,
-  .vite {
-    position: absolute;
-  }
-
-  .framework {
-    z-index: 1;
-    top: 34px;
-    height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
-  }
-
-  .vite {
-    z-index: 0;
-    top: 107px;
-    height: 26px;
-    width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
-  }
+/* ===== NAVBAR ===== */
+.navbar {
+  background-color: hsl(241, 67%, 17%);  /* Sets the navbar background to the darkest blue (#0F0E47) */
+  padding: 1rem 2rem;                     /* Adds 1rem (16px) top/bottom and 2rem (32px) left/right inner spacing */
+  position: sticky;                        /* Makes navbar stick to the top when scrolling (stays visible) */
+  top: 0;                                 /* Sticks at 0px from the top of the viewport */
+  z-index: 1000;                          /* Places navbar above all other elements (higher = on top) */
+  box-shadow: 0 2px 10px rgba(15, 14, 71, 0.3);  
+  /* Adds a shadow below the navbar:
+     0     = no horizontal offset
+     2px   = 2px downward offset
+     10px  = 10px blur radius (softness)
+     rgba  = dark blue color at 30% opacity */
 }
 
-#center {
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-  place-content: center;
-  place-items: center;
-  flex-grow: 1;
-
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
-  }
+/* ===== NAVBAR CONTAINER ===== */
+.navbar-container {
+  max-width: 1200px;       /* Limits inner navbar content width to 1200px */
+  margin: 0 auto;          /* Centers the container horizontally within the navbar */
+  display: flex;           /* Enables Flexbox layout - items arrange in a row by default */
+  justify-content: space-between;  /* Distributes items with equal space between them (logo left, links center, auth right) */
+  align-items: center;     /* Vertically centers all items in the middle of the navbar */
 }
 
-#next-steps {
-  display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
-
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
-  }
-
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
-  }
-
-  @media (max-width: 1024px) {
-    flex-direction: column;
-    text-align: center;
-  }
+/* ===== LOGO ===== */
+.navbar-logo {
+    font-family: monospace;
+  font-size: 1.8rem;       /* Sets logo text size to 1.8rem (28.8px) - makes it prominent */
+  font-weight: 700;        /* Makes the text bold (700 = bold, 400 = normal, 300 = light) */
+  color: #ffffff;           /* Sets text color to white */
+  text-decoration: none;   /* Removes the default underline from the <Link> (anchor) element */
+  letter-spacing: 1px;     /* Adds 1px space between each letter for a clean, spaced-out look */
+  transition: color 0.3s ease;  
+  /* Animates color changes over 0.3 seconds with an "ease" curve (starts slow, speeds up, slows down) */
 }
 
-#docs {
-  border-right: 1px solid var(--border);
-
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
+.navbar-logo:hover {
+  color: hsl(240, 18%, 60%);  /* Changes logo color to lavender (#8686AC) when mouse hovers over it */
 }
 
-#next-steps ul {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  gap: 8px;
-  margin: 32px 0 0;
+/* ===== NAV LINKS ===== */
+.nav-links {
+  display: flex;           /* Arranges links (Home, Cart) in a horizontal row */
+  gap: 2rem;               /* Adds 2rem (32px) spacing between each link */
+}
 
-  .logo {
-    height: 18px;
+.nav-links a {
+  color: hsl(240, 15%, 85%);  /* Sets link text to a light muted blue - visible but not overpowering */
+  text-decoration: none;       /* Removes the default underline from links */
+  font-size: 1rem;             /* Sets text size to 1rem (16px) - standard readable size */
+  font-weight: 500;            /* Sets text to medium weight (between normal 400 and bold 700) */
+  position: relative;          /* Makes this the reference point for the ::after pseudo-element (underline) */
+  padding: 0.5rem 0;           /* Adds 0.5rem (8px) top/bottom padding for a larger clickable area */
+  transition: color 0.3s ease; /* Smoothly animates color change over 0.3 seconds on hover */
+}
+
+/* ===== ANIMATED UNDERLINE ===== */
+.nav-links a::after {
+  content: '';              /* Creates an empty pseudo-element (required for ::after to render) */
+  position: absolute;      /* Positions the underline relative to the parent <a> tag */
+  bottom: 0;               /* Places it at the very bottom of the link */
+  left: 0;                 /* Starts from the left edge */
+  width: 0;                /* Initially invisible (0 width) - will expand on hover */
+  height: 2px;             /* Makes the underline 2px thick */
+  background-color: hsl(240, 18%, 60%);  /* Lavender color (#8686AC) for the underline */
+  transition: width 0.3s ease;            /* Animates the width change over 0.3s for a smooth slide-in effect */
+}
+
+.nav-links a:hover {
+  color: #ffffff;           /* Changes link text to pure white when hovered */
+}
+
+.nav-links a:hover::after {
+  width: 100%;              /* Expands the underline to full width of the link text when hovered */
+}
+
+/* ===== AUTH SECTION ===== */
+.navbar-auth {
+  display: flex;           /* Enables flexbox for the auth container */
+  align-items: center;     /* Vertically centers the auth buttons */
+}
+
+.navbar-auth-links {
+  display: flex;           /* Arranges Login and SignUp buttons in a horizontal row */
+  gap: 1rem;               /* Adds 1rem (16px) space between Login and SignUp */
+}
+
+/* ===== LOGIN BUTTON (Outlined Style) ===== */
+.navbar-auth-links a:first-child {
+  /* :first-child selects the FIRST <a> inside .navbar-auth-links = "Login" */
+  color: hsl(240, 18%, 60%);              /* Lavender text color */
+  text-decoration: none;                   /* Removes underline */
+  padding: 0.5rem 1.2rem;                 /* 8px top/bottom, 19.2px left/right - creates button shape */
+  border: 1.5px solid hsl(240, 18%, 60%); /* 1.5px lavender border creating an outlined button look */
+  border-radius: 6px;                     /* Rounds the corners by 6px for a soft button shape */
+  font-weight: 500;                       /* Medium text weight */
+  transition: all 0.3s ease;              /* Animates ALL property changes (color, background, border) over 0.3s */
+}
+
+.navbar-auth-links a:first-child:hover {
+  background-color: hsl(240, 18%, 60%);   /* Fills the button with lavender on hover */
+  color: #ffffff;                          /* Changes text to white for contrast against the filled background */
+}
+
+/* ===== SIGNUP BUTTON (Filled Style) ===== */
+.navbar-auth-links a:last-child {
+  /* :last-child selects the LAST <a> inside .navbar-auth-links = "SignUp" */
+  color: #ffffff;                          /* White text for contrast on dark button */
+  text-decoration: none;                   /* Removes underline */
+  padding: 0.5rem 1.2rem;                 /* Same padding as Login for consistent sizing */
+  background-color: hsl(240, 24%, 41%);   /* Medium purple fill (#505081) */
+  border: 1.5px solid hsl(240, 24%, 41%); /* Border matches background for a clean solid look */
+  border-radius: 6px;                     /* Same rounded corners as Login button */
+  font-weight: 500;                       /* Medium weight text */
+  transition: all 0.3s ease;              /* Smooth animation on all properties */
+}
+
+.navbar-auth-links a:last-child:hover {
+  background-color: hsl(240, 38%, 25%);   /* Darkens to deep blue (#272757) on hover */
+  border-color: hsl(240, 38%, 25%);       /* Border matches the new darker background */
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+  /* @media query activates these styles ONLY when screen width is 768px or less (tablets/phones) */
+
+  .navbar-container {
+    flex-direction: column;  /* Changes layout from horizontal row to vertical column (stacks items) */
+    gap: 1rem;               /* Adds 1rem (16px) vertical space between stacked items */
   }
 
-  a {
-    color: var(--text-h);
-    font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
+  .nav-links {
+    gap: 1.5rem;             /* Reduces gap between nav links from 2rem to 1.5rem on mobile (saves space) */
+  }
+}
+.product-image{
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+.product-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+.product-card{
+    /* border: 5px solid hsl(240, 18%, 60%); */
+    box-shadow: 0 2px 10px rgba(15, 14, 71, 0.3);
+}
+.product-card-action
+{
     display: flex;
-    padding: 6px 12px;
+    justify-content: space-between;
     align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
-
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    margin-top: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-
-    li {
-      flex: 1 1 calc(50% - 8px);
-    }
-
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
-  }
+    padding: 0.5rem 1rem;
 }
-
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
+.add-to-cart-btn{
+    background-color: hsl(240, 24%, 41%);
+    color: #ffffff;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
 }
-
-.ticks {
-  position: relative;
-  width: 100%;
-
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
-  }
-
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
-  }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
-  }
+.add-to-cart-btn:hover{
+    background-color: hsl(240, 38%, 25%);
 }

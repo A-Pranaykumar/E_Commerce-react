@@ -42,7 +42,7 @@ const products = [
     image:
       "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-pro-storage-select-202509-6-9inch-silver?wid=5120&hei=2880&fmt=webp&qlt=90&.v=ai9heDl3NVJxWmxhWTF3WFFidmVHRkIvTXY5NjBUQVhVcnFORUt4SFI2RHBnQVlKQmVuUU1zeUx6aEdqZUJXZTh3djZBZnNaM0piSnp2bkxicDY2ZldKTG1lVWJJT2RXQWE0Mm9rU1V0V0FpTHdRSFVBSkdHemptRXBDL2VMRENXdU14b29BY2RMZEpTcVlicXhaYXZn&traceId=1",
     description:
-      "Multi-port USB-C hub with HDMI, USB 3.0, and SD card reader. Expand your laptop connectivity.",
+      "Apple iPhone 17 Pro Max 256 GB: 17.42 cm (6.9″) Display with Promotion, A19 Pro Chip, Best Battery Life in Any iPhone Ever, Pro Fusion Camera System, Center Stage Front Camera; Silver",
   },
   {
     id: 6,

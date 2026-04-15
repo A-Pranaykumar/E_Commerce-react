@@ -1,8 +1,11 @@
 import { useEffect,useState} from 'react'
 import{useParams,useNavigate } from 'react-router-dom';
 import { getProductById } from '../data/Products';
+ import { useCart } from '../context/CartContext';
 
 const Product_Details = () => {
+    const {addToCart,cartItems}=useCart();
+  
     const {id} = useParams();
     const navigate = useNavigate();
     const [product,setProduct] = useState(null);
@@ -19,9 +22,12 @@ const Product_Details = () => {
         setProduct(foundProduct);
 
     },[id,navigate]);
-    if(!product)    {
+
+    if(!product)    
+    {
         return <div>Loading...</div>
     }
+    const productInCart=cartItems.find(item=>item.id===product.id); 
     return (
     <div>
       <div className="prod-details-container">
@@ -32,7 +38,7 @@ const Product_Details = () => {
             <h2>{product.name}</h2>     
             <p>{product.description}</p>
             <p className='prod-price'>₹{product.price}</p>
-            <button className='add-to-cart-btn'>Add to Cart</button>
+            <button className='add-to-cart-btn' onClick={() => addToCart(product) }>Add to Cart{productInCart ? ` (${productInCart.quantity})` : ''}</button>
         </div>
 
       </div>

@@ -14,7 +14,7 @@ function placeOrder()
     ClearCart();
 }
   return (
-    <div className='cart-container'>
+    <div className='cart-container'> 
       <h1>Checkout Page</h1>
       <div className="Checkout-container">
         <div className="checkout-items">

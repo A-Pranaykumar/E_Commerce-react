@@ -356,3 +356,25 @@
   font-weight: 500;
   cursor: pointer;
 }
+.logout-btn
+{
+  background-color: hsl(240, 38%, 25%);
+  color: #ffffff;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.logout-btn:hover
+{
+  color:red;
+}
+.navbar .navbar-container span{
+background-color: hsl(240, 18%, 60%);
+color:#ffffff;
+  border-radius: 8px;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+}

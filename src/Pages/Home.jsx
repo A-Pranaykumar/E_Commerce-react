@@ -1,9 +1,11 @@
 import React from 'react'
 import { getProducts } from '../data/Products'
 import ProductCard from '../Components/ProductCard';
+import Navbar from '../Components/Navbar';
 const Home = () => {
   const products = getProducts();
   return (
+    
     <div className='page'>
       <div className="home-hero">
         <h1 className='home-title'>Welcome to ShopHub</h1>

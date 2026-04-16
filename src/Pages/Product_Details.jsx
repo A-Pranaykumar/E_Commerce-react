@@ -30,6 +30,7 @@ const Product_Details = () => {
     const productInCart=cartItems.find(item=>item.id===product.id); 
     return (
     <div>
+                <Navbar />
       <div className="prod-details-container">
         <div className="prod-image">
             <img src={product.image} alt={product.name} />

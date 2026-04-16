@@ -6,14 +6,19 @@ import Checkout from './Pages/Checkout';
 import Navbar from './Components/Navbar';
 import Product_Details from './Pages/Product_Details';
 import CartProvider from './context/CartContext';
+import { useLocation } from 'react-router-dom';
 const App = () => {
+  const location = useLocation();
+
+// hide navbar on auth page
+const hideNavbar = location.pathname === "/";
   return (
     <CartProvider>
     <div className='App'>
-      <Navbar />
+      {!hideNavbar && <Navbar />}
       <Routes>
-        <Route path='/' element={<Home />} />
-        <Route path='/auth' element={<Auth />} />
+        <Route path='/' element={<Auth />} />
+        <Route path='/home' element={<Home />} />
         <Route path='/checkout' element={<Checkout />} />
         <Route path='/Products/:id' element={<Product_Details />} />
       </Routes>
@@ -23,4 +28,4 @@ const App = () => {
 }
 
 export default App
-    
+   
